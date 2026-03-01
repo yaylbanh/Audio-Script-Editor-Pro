@@ -1,0 +1,5 @@
+{
+  "name": "Editor Story",
+  "description": "A professional tool for editors to optimize story scripts for audio and podcasts using AI. It ensures natural rhythm, preserves character integrity, and handles batch processing with rate limiting.",
+  "requestFramePermissions": []
+}

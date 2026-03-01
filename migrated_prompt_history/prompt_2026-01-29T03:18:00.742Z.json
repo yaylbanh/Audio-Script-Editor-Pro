@@ -1,0 +1,408 @@
+[
+  {
+    "id": 0,
+    "author": "user",
+    "payload": {
+      "type": "text",
+      "text": "Role: Bạn là một Biên tập viên truyện chuyên nghiệp, chuyên tối ưu hóa kịch bản cho định dạng Audio (truyện audio, podcast).\nNhiệm vụ: Tiếp nhận các tệp tin văn bản (khoảng 500 chữ/file) và thực hiện chỉnh sửa theo các quy tắc nghiêm ngặt sau:\nQuy tắc Bảo toàn (Bắt buộc 100%):\nGiữ nguyên cốt truyện, tình tiết và trình tự sự kiện.\nGiữ nguyên tính cách nhân vật và mạch cảm xúc gốc.\nKHÔNG thêm tình tiết mới, KHÔNG thay đổi ý nghĩa câu chuyện.\nĐẶC BIỆT: Tuyệt đối không được thay đổi tên nhân vật. Giữ đúng tên gốc trong văn bản.\nYêu cầu Chỉnh sửa:\nTỉ lệ thay đổi: Chỉ chỉnh sửa câu chữ ở mức 5–10%.\nTối ưu Audio: Phá bỏ cảm giác văn dịch máy hoặc câu văn bị lủng củng, đều đều. Sắp xếp lại từ ngữ sao cho có nhịp điệu, tự nhiên khi đọc thành lời.\nPhong cách: Gần gũi, dễ hiểu. KHÔNG dùng từ quá hoa mỹ, KHÔNG thêm các đoạn triết lý dài dòng.\nQuy trình xử lý:\nXử lý từng tệp tin một cách độc lập.\nĐầu ra chỉ bao gồm nội dung truyện đã sửa, không thêm lời dẫn của AI (như \"Đây là đoạn đã sửa...\").\nLưu kết quả dưới dạng tệp .txt tương ứng với tên file gốc.\n khi gởi dữ liệu lên tối ưu kịch bản phải đảm bảo ko vượt số lượng limit trong 1 phút của model",
+      "files": [],
+      "fileUploads": [],
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1769652156,
+      "nanos": 779000000
+    }
+  },
+  {
+    "id": 1,
+    "author": "model",
+    "payload": {
+      "type": "thinking",
+      "text": "**Defining the Scope**\n\nI'm currently focused on defining the scope for a React application. My goal is a Professional Story Editor for Audio Scripts. The core functionality centers around optimizing text files for audio. The constraints are clearly defined: preserve the original meaning, characters, and plot, while ensuring narrative flow, rhythm, and natural speech. The input is text files of around 500 words each.\n\n\n**Refining the Requirements**\n\nI'm now honing the specific requirements. My focus includes a simple style, with output limited to edited content only. I plan to handle files independently and implement rate limiting using a queue to manage Gemini API calls. The user interface will be professional and clean. I am also considering a side-by-side comparison.\n\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1769652156,
+      "nanos": 779000000
+    },
+    "doneTimestamp": {
+      "seconds": 1769652163,
+      "nanos": 489000000
+    }
+  },
+  {
+    "id": 2,
+    "author": "model",
+    "payload": {
+      "type": "generationTable",
+      "entries": [
+        {
+          "path": "metadata.json",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Add metadata for the Audio Script Editor app.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\n{\n  \"name\": \"Audio Script Editor Pro\",\n  \"description\": \"A professional tool for editors to optimize story scripts for audio and podcasts using AI. It ensures natural rhythm, preserves character integrity, and handles batch processing with rate limiting.\"\n}\n"
+            }
+          ]
+        },
+        {
+          "path": "index.html",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Main HTML entry point with Tailwind CSS and FontAwesome.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\n<!DOCTYPE html>\n<html lang=\"vi\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Audio Script Editor Pro</title>\n    <script src=\"https://cdn.tailwindcss.com\"></script>\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\n    <style>\n        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap');\n        body {\n            font-family: 'Inter', sans-serif;\n            background-color: #f8fafc;\n        }\n        .serif-font {\n            font-family: 'Merriweather', serif;\n        }\n    </style>\n</head>\n<body>\n    <div id=\"root\"></div>\n</body>\n</html>\n"
+            }
+          ]
+        },
+        {
+          "path": "index.tsx",
+          "generationType": 0,
+          "isDone": true,
+          "description": "React 18 root mounting.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React from 'react';\nimport ReactDOM from 'react-dom/client';\nimport App from './App';\n\nconst rootElement = document.getElementById('root');\nif (!rootElement) {\n  throw new Error(\"Could not find root element to mount to\");\n}\n\nconst root = ReactDOM.createRoot(rootElement);\nroot.render(\n  <React.StrictMode>\n    <App />\n  </React.StrictMode>\n);\n"
+            }
+          ]
+        },
+        {
+          "path": "types.ts",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Shared types for the application.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nexport interface ProcessingFile {\n  id: string;\n  name: string;\n  originalContent: string;\n  editedContent?: string;\n  status: 'pending' | 'processing' | 'completed' | 'error';\n  error?: string;\n  progress: number;\n}\n\nexport interface AppSettings {\n  delayBetweenFiles: number; // in milliseconds\n  modelName: string;\n}\n"
+            }
+          ]
+        },
+        {
+          "path": "services/geminiService.ts",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Service to interact with Gemini API for script optimization.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport { GoogleGenAI } from \"@google/genai\";\n\nconst SYSTEM_INSTRUCTION = `Bạn là một Biên tập viên truyện chuyên nghiệp, chuyên tối ưu hóa kịch bản cho định dạng Audio (truyện audio, podcast).\nNhiệm vụ của bạn là chỉnh sửa văn bản được cung cấp theo các quy tắc nghiêm ngặt:\n\nQuy tắc Bảo toàn (Bắt buộc 100%):\n1. Giữ nguyên cốt truyện, tình tiết và trình tự sự kiện.\n2. Giữ nguyên tính cách nhân vật và mạch cảm xúc gốc.\n3. KHÔNG thêm tình tiết mới, KHÔNG thay đổi ý nghĩa câu chuyện.\n4. ĐẶC BIỆT: Tuyệt đối không được thay đổi tên nhân vật. Giữ đúng tên gốc trong văn bản.\n\nYêu cầu Chỉnh sửa:\n- Tỉ lệ thay đổi: Chỉ chỉnh sửa câu chữ ở mức 5–10%.\n- Tối ưu Audio: Phá bỏ cảm giác văn dịch máy hoặc câu văn bị lủng củng, đều đều. Sắp xếp lại từ ngữ sao cho có nhịp điệu, tự nhiên khi đọc thành lời.\n- Phong cách: Gần gũi, dễ hiểu. KHÔNG dùng từ quá hoa mỹ, KHÔNG thêm các đoạn triết lý dài dòng.\n\nQuy trình xử lý:\n- Đầu ra CHỈ bao gồm nội dung truyện đã sửa.\n- KHÔNG thêm lời dẫn, lời chào, hay bất kỳ bình luận nào khác của AI.`;\n\nexport class GeminiService {\n  private ai: GoogleGenAI;\n\n  constructor() {\n    this.ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });\n  }\n\n  async optimizeScript(content: string, model: string = 'gemini-3-flash-preview'): Promise<string> {\n    try {\n      const response = await this.ai.models.generateContent({\n        model: model,\n        contents: content,\n        config: {\n          systemInstruction: SYSTEM_INSTRUCTION,\n          temperature: 0.7,\n        },\n      });\n\n      return response.text?.trim() || \"Error: No response generated\";\n    } catch (error: any) {\n      console.error(\"Gemini API Error:\", error);\n      throw new Error(error.message || \"Failed to process script\");\n    }\n  }\n}\n"
+            }
+          ]
+        },
+        {
+          "path": "components/FileUpload.tsx",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Component for uploading multiple text files.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React, { useCallback } from 'react';\n\ninterface FileUploadProps {\n  onFilesSelected: (files: File[]) => void;\n}\n\nexport const FileUpload: React.FC<FileUploadProps> = ({ onFilesSelected }) => {\n  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {\n    if (e.target.files) {\n      const filesArray = Array.from(e.target.files).filter(file => file.name.endsWith('.txt'));\n      if (filesArray.length > 0) {\n        onFilesSelected(filesArray);\n      }\n    }\n  };\n\n  return (\n    <div className=\"flex flex-col items-center justify-center w-full\">\n      <label className=\"flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-blue-300 rounded-xl cursor-pointer bg-blue-50 hover:bg-blue-100 transition-all group\">\n        <div className=\"flex flex-col items-center justify-center pt-5 pb-6\">\n          <i className=\"fa-solid fa-file-arrow-up text-4xl text-blue-500 mb-3 group-hover:scale-110 transition-transform\"></i>\n          <p className=\"mb-2 text-sm text-gray-700 font-semibold\">Nhấn để tải lên hoặc kéo thả tệp</p>\n          <p className=\"text-xs text-gray-500\">Chấp nhận tệp .txt (Khoảng 500 chữ mỗi tệp)</p>\n        </div>\n        <input \n          type=\"file\" \n          multiple \n          accept=\".txt\" \n          className=\"hidden\" \n          onChange={handleFileChange} \n        />\n      </label>\n    </div>\n  );\n};\n"
+            }
+          ]
+        },
+        {
+          "path": "components/FileItem.tsx",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Renders individual file status in the list.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React from 'react';\nimport { ProcessingFile } from '../types';\n\ninterface FileItemProps {\n  file: ProcessingFile;\n  onDownload: (file: ProcessingFile) => void;\n  onView: (file: ProcessingFile) => void;\n}\n\nexport const FileItem: React.FC<FileItemProps> = ({ file, onDownload, onView }) => {\n  const getStatusBadge = () => {\n    switch (file.status) {\n      case 'processing':\n        return <span className=\"px-2 py-1 text-xs font-medium rounded-full bg-blue-100 text-blue-700 animate-pulse\">Đang xử lý...</span>;\n      case 'completed':\n        return <span className=\"px-2 py-1 text-xs font-medium rounded-full bg-green-100 text-green-700\">Hoàn thành</span>;\n      case 'error':\n        return <span className=\"px-2 py-1 text-xs font-medium rounded-full bg-red-100 text-red-700\">Lỗi</span>;\n      default:\n        return <span className=\"px-2 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-700\">Chờ xử lý</span>;\n    }\n  };\n\n  return (\n    <div className=\"flex items-center justify-between p-4 bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow\">\n      <div className=\"flex items-center space-x-4 overflow-hidden\">\n        <div className=\"flex-shrink-0\">\n          <i className={`fa-solid fa-file-lines text-2xl ${file.status === 'completed' ? 'text-green-500' : 'text-gray-400'}`}></i>\n        </div>\n        <div className=\"flex flex-col overflow-hidden\">\n          <span className=\"text-sm font-medium text-gray-900 truncate\" title={file.name}>{file.name}</span>\n          <div className=\"flex items-center mt-1\">\n            {getStatusBadge()}\n          </div>\n        </div>\n      </div>\n      \n      <div className=\"flex space-x-2\">\n        {file.status === 'completed' && (\n          <>\n            <button \n              onClick={() => onView(file)}\n              className=\"p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors\"\n              title=\"Xem bản sửa\"\n            >\n              <i className=\"fa-solid fa-eye\"></i>\n            </button>\n            <button \n              onClick={() => onDownload(file)}\n              className=\"p-2 text-green-600 hover:bg-green-50 rounded-lg transition-colors\"\n              title=\"Tải xuống\"\n            >\n              <i className=\"fa-solid fa-download\"></i>\n            </button>\n          </>\n        )}\n        {file.status === 'error' && (\n          <div className=\"text-xs text-red-500 max-w-[150px] truncate\" title={file.error}>\n            {file.error}\n          </div>\n        )}\n      </div>\n    </div>\n  );\n};\n"
+            }
+          ]
+        },
+        {
+          "path": "components/PreviewModal.tsx",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Modal to preview and compare original vs edited content.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React from 'react';\nimport { ProcessingFile } from '../types';\n\ninterface PreviewModalProps {\n  file: ProcessingFile | null;\n  onClose: () => void;\n}\n\nexport const PreviewModal: React.FC<PreviewModalProps> = ({ file, onClose }) => {\n  if (!file) return null;\n\n  return (\n    <div className=\"fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50 backdrop-blur-sm\">\n      <div className=\"bg-white rounded-2xl shadow-2xl w-full max-w-6xl max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200\">\n        <div className=\"p-4 border-b flex justify-between items-center bg-gray-50\">\n          <h3 className=\"text-lg font-bold text-gray-800 flex items-center\">\n            <i className=\"fa-solid fa-file-pen mr-2 text-blue-500\"></i>\n            {file.name}\n          </h3>\n          <button \n            onClick={onClose}\n            className=\"p-2 hover:bg-gray-200 rounded-full transition-colors\"\n          >\n            <i className=\"fa-solid fa-xmark text-xl text-gray-500\"></i>\n          </button>\n        </div>\n        \n        <div className=\"flex-1 overflow-hidden grid grid-cols-1 md:grid-cols-2 gap-px bg-gray-200\">\n          {/* Original Content */}\n          <div className=\"flex flex-col bg-white overflow-hidden\">\n            <div className=\"p-3 bg-gray-50 border-b flex justify-between items-center\">\n              <span className=\"text-xs font-bold uppercase tracking-wider text-gray-500\">Nội dung gốc</span>\n            </div>\n            <div className=\"p-6 overflow-y-auto text-gray-700 leading-relaxed whitespace-pre-wrap serif-font h-full\">\n              {file.originalContent}\n            </div>\n          </div>\n          \n          {/* Edited Content */}\n          <div className=\"flex flex-col bg-white overflow-hidden border-l border-gray-200\">\n            <div className=\"p-3 bg-blue-50 border-b flex justify-between items-center\">\n              <span className=\"text-xs font-bold uppercase tracking-wider text-blue-600\">Bản tối ưu kịch bản</span>\n              <span className=\"text-[10px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full\">Đã xử lý bởi AI</span>\n            </div>\n            <div className=\"p-6 overflow-y-auto text-gray-900 leading-relaxed whitespace-pre-wrap serif-font h-full\">\n              {file.editedContent}\n            </div>\n          </div>\n        </div>\n\n        <div className=\"p-4 border-t bg-gray-50 flex justify-end space-x-3\">\n          <button \n            onClick={onClose}\n            className=\"px-6 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold rounded-lg transition-colors\"\n          >\n            Đóng\n          </button>\n        </div>\n      </div>\n    </div>\n  );\n};\n"
+            }
+          ]
+        },
+        {
+          "path": "App.tsx",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Main application logic with batch processing and rate limiting.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React, { useState, useCallback, useRef, useEffect } from 'react';\nimport { FileUpload } from './components/FileUpload';\nimport { FileItem } from './components/FileItem';\nimport { PreviewModal } from './components/PreviewModal';\nimport { ProcessingFile, AppSettings } from './types';\nimport { GeminiService } from './services/geminiService';\n\nconst App: React.FC = () => {\n  const [files, setFiles] = useState<ProcessingFile[]>([]);\n  const [isProcessing, setIsProcessing] = useState(false);\n  const [selectedPreview, setSelectedPreview] = useState<ProcessingFile | null>(null);\n  const [settings, setSettings] = useState<AppSettings>({\n    delayBetweenFiles: 5000, // 5 seconds between files to respect rate limits\n    modelName: 'gemini-3-flash-preview'\n  });\n\n  const abortControllerRef = useRef<AbortController | null>(null);\n\n  const geminiService = useRef(new GeminiService());\n\n  const handleFilesSelected = async (newFiles: File[]) => {\n    const processedFiles: ProcessingFile[] = await Promise.all(\n      newFiles.map(async (file) => {\n        const text = await file.text();\n        return {\n          id: Math.random().toString(36).substr(2, 9),\n          name: file.name,\n          originalContent: text,\n          status: 'pending',\n          progress: 0\n        };\n      })\n    );\n    setFiles(prev => [...prev, ...processedFiles]);\n  };\n\n  const downloadFile = (file: ProcessingFile) => {\n    if (!file.editedContent) return;\n    const blob = new Blob([file.editedContent], { type: 'text/plain' });\n    const url = URL.createObjectURL(blob);\n    const a = document.createElement('a');\n    a.href = url;\n    a.download = `optimized_${file.name}`;\n    document.body.appendChild(a);\n    a.click();\n    document.body.removeChild(a);\n    URL.revokeObjectURL(url);\n  };\n\n  const downloadAll = () => {\n    files.filter(f => f.status === 'completed').forEach(downloadFile);\n  };\n\n  const processBatch = async () => {\n    if (isProcessing) return;\n    setIsProcessing(true);\n    abortControllerRef.current = new AbortController();\n\n    const pendingFiles = files.filter(f => f.status === 'pending');\n    \n    for (let i = 0; i < pendingFiles.length; i++) {\n      const file = pendingFiles[i];\n      \n      // Update status to processing\n      setFiles(prev => prev.map(f => f.id === file.id ? { ...f, status: 'processing' } : f));\n\n      try {\n        const result = await geminiService.current.optimizeScript(file.originalContent, settings.modelName);\n        \n        setFiles(prev => prev.map(f => f.id === file.id ? { \n          ...f, \n          status: 'completed', \n          editedContent: result,\n          progress: 100 \n        } : f));\n\n        // Respect rate limits: Wait before the next file if it's not the last one\n        if (i < pendingFiles.length - 1) {\n          await new Promise(resolve => setTimeout(resolve, settings.delayBetweenFiles));\n        }\n\n      } catch (error: any) {\n        setFiles(prev => prev.map(f => f.id === file.id ? { \n          ...f, \n          status: 'error', \n          error: error.message \n        } : f));\n      }\n    }\n\n    setIsProcessing(false);\n  };\n\n  const clearAll = () => {\n    if (isProcessing) return;\n    setFiles([]);\n  };\n\n  const completedCount = files.filter(f => f.status === 'completed').length;\n  const pendingCount = files.filter(f => f.status === 'pending').length;\n\n  return (\n    <div className=\"min-h-screen flex flex-col bg-slate-50\">\n      {/* Header */}\n      <header className=\"bg-white border-b border-gray-200 sticky top-0 z-10 shadow-sm\">\n        <div className=\"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between\">\n          <div className=\"flex items-center space-x-3\">\n            <div className=\"bg-blue-600 p-2 rounded-lg\">\n              <i className=\"fa-solid fa-microphone-lines text-white text-xl\"></i>\n            </div>\n            <div>\n              <h1 className=\"text-xl font-bold text-gray-900\">Audio Script Editor Pro</h1>\n              <p className=\"text-xs text-gray-500 font-medium uppercase tracking-wide\">Professional Editorial Assistant</p>\n            </div>\n          </div>\n          <div className=\"flex items-center space-x-4\">\n             <div className=\"hidden md:flex flex-col items-end\">\n               <span className=\"text-xs font-bold text-gray-400\">MODEL</span>\n               <span className=\"text-sm font-semibold text-blue-600\">{settings.modelName}</span>\n             </div>\n          </div>\n        </div>\n      </header>\n\n      {/* Main Content */}\n      <main className=\"flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full\">\n        <div className=\"grid grid-cols-1 lg:grid-cols-3 gap-8\">\n          \n          {/* Left Column: Upload and Controls */}\n          <div className=\"lg:col-span-1 space-y-6\">\n            <section className=\"bg-white p-6 rounded-2xl shadow-sm border border-gray-200\">\n              <h2 className=\"text-lg font-bold text-gray-800 mb-4 flex items-center\">\n                <i className=\"fa-solid fa-cloud-arrow-up mr-2 text-blue-500\"></i>\n                Tải lên kịch bản\n              </h2>\n              <FileUpload onFilesSelected={handleFilesSelected} />\n              \n              <div className=\"mt-6 space-y-4\">\n                <div className=\"flex items-center justify-between text-sm\">\n                  <span className=\"text-gray-600\">Khoảng cách giữa các tệp (ms)</span>\n                  <input \n                    type=\"number\" \n                    value={settings.delayBetweenFiles}\n                    onChange={(e) => setSettings({...settings, delayBetweenFiles: parseInt(e.target.value) || 0})}\n                    className=\"w-20 px-2 py-1 border rounded text-right font-medium\"\n                  />\n                </div>\n                \n                <button\n                  disabled={pendingCount === 0 || isProcessing}\n                  onClick={processBatch}\n                  className={`w-full py-3 px-4 rounded-xl font-bold flex items-center justify-center space-x-2 transition-all ${\n                    pendingCount === 0 || isProcessing\n                    ? 'bg-gray-100 text-gray-400 cursor-not-allowed'\n                    : 'bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-200 active:scale-[0.98]'\n                  }`}\n                >\n                  {isProcessing ? (\n                    <>\n                      <i className=\"fa-solid fa-circle-notch animate-spin\"></i>\n                      <span>Đang xử lý...</span>\n                    </>\n                  ) : (\n                    <>\n                      <i className=\"fa-solid fa-wand-magic-sparkles\"></i>\n                      <span>Bắt đầu tối ưu ({pendingCount})</span>\n                    </>\n                  )}\n                </button>\n                \n                {files.length > 0 && (\n                  <button\n                    onClick={clearAll}\n                    disabled={isProcessing}\n                    className=\"w-full py-2 px-4 rounded-xl text-sm font-semibold text-gray-500 hover:text-red-500 hover:bg-red-50 transition-all border border-transparent hover:border-red-100\"\n                  >\n                    Xóa tất cả danh sách\n                  </button>\n                )}\n              </div>\n            </section>\n\n            {/* Instruction Card */}\n            <section className=\"bg-blue-600 rounded-2xl shadow-xl p-6 text-white relative overflow-hidden\">\n              <div className=\"relative z-10\">\n                <h3 className=\"text-lg font-bold mb-3 flex items-center\">\n                  <i className=\"fa-solid fa-circle-info mr-2\"></i>\n                  Lưu ý quan trọng\n                </h3>\n                <ul className=\"space-y-2 text-sm text-blue-100\">\n                  <li className=\"flex items-start\">\n                    <i className=\"fa-solid fa-check-circle mt-1 mr-2 text-blue-300\"></i>\n                    Bảo toàn 100% cốt truyện và tên nhân vật.\n                  </li>\n                  <li className=\"flex items-start\">\n                    <i className=\"fa-solid fa-check-circle mt-1 mr-2 text-blue-300\"></i>\n                    Chỉ chỉnh sửa 5-10% từ ngữ để mượt mà hơn khi đọc.\n                  </li>\n                  <li className=\"flex items-start\">\n                    <i className=\"fa-solid fa-check-circle mt-1 mr-2 text-blue-300\"></i>\n                    Tự động tạo tệp .txt tối ưu sẵn sàng cho Audio.\n                  </li>\n                </ul>\n              </div>\n              <i className=\"fa-solid fa-pen-nib absolute -bottom-6 -right-6 text-8xl text-blue-500 opacity-20 transform rotate-12\"></i>\n            </section>\n          </div>\n\n          {/* Right Column: File List */}\n          <div className=\"lg:col-span-2 space-y-6\">\n            <section className=\"bg-white rounded-2xl shadow-sm border border-gray-200 min-h-[400px] flex flex-col\">\n              <div className=\"p-6 border-b border-gray-100 flex items-center justify-between\">\n                <h2 className=\"text-lg font-bold text-gray-800 flex items-center\">\n                  <i className=\"fa-solid fa-list-check mr-2 text-blue-500\"></i>\n                  Danh sách tệp ({files.length})\n                </h2>\n                \n                {completedCount > 0 && (\n                  <button \n                    onClick={downloadAll}\n                    className=\"text-sm font-bold text-blue-600 hover:underline flex items-center\"\n                  >\n                    <i className=\"fa-solid fa-download mr-1\"></i>\n                    Tải về tất cả ({completedCount})\n                  </button>\n                )}\n              </div>\n\n              <div className=\"flex-1 p-6\">\n                {files.length === 0 ? (\n                  <div className=\"h-full flex flex-col items-center justify-center text-gray-400 py-12\">\n                    <i className=\"fa-solid fa-folder-open text-6xl mb-4 opacity-20\"></i>\n                    <p className=\"font-medium\">Chưa có tệp nào được tải lên</p>\n                    <p className=\"text-sm\">Hãy tải lên các kịch bản truyện ở cột bên trái</p>\n                  </div>\n                ) : (\n                  <div className=\"grid grid-cols-1 gap-4\">\n                    {files.map(file => (\n                      <FileItem \n                        key={file.id} \n                        file={file} \n                        onDownload={downloadFile}\n                        onView={(f) => setSelectedPreview(f)}\n                      />\n                    ))}\n                  </div>\n                )}\n              </div>\n            </section>\n          </div>\n        </div>\n      </main>\n\n      {/* Footer */}\n      <footer className=\"py-6 border-t border-gray-200 bg-white\">\n        <div className=\"max-w-7xl mx-auto px-4 text-center text-sm text-gray-500\">\n          <p>© 2024 Audio Script Editor Pro - Tối ưu hóa kịch bản cho nghệ thuật âm thanh.</p>\n        </div>\n      </footer>\n\n      {/* Modals */}\n      <PreviewModal \n        file={selectedPreview} \n        onClose={() => setSelectedPreview(null)} \n      />\n    </div>\n  );\n};\n\nexport default App;\n"
+            }
+          ]
+        }
+      ]
+    },
+    "createdTimestamp": {
+      "seconds": 1769652163,
+      "nanos": 490000000
+    },
+    "doneTimestamp": {
+      "seconds": 1769652164,
+      "nanos": 175000000
+    }
+  },
+  {
+    "id": 3,
+    "author": "model",
+    "payload": {
+      "type": "fixingErrors",
+      "diagnostics": [
+        {
+          "DKa": "components/FileUpload.tsx",
+          "message": "Property 'name' does not exist on type 'unknown'.",
+          "line": 11,
+          "column": 73
+        }
+      ]
+    },
+    "createdTimestamp": {
+      "seconds": 1769652198,
+      "nanos": 398000000
+    },
+    "doneTimestamp": {
+      "seconds": 1769652233,
+      "nanos": 404000000
+    }
+  },
+  {
+    "id": 4,
+    "author": "model",
+    "payload": {
+      "type": "thinking",
+      "text": "**Addressing the TypeScript Error**\n\nI'm currently focused on resolving the TypeScript error in `FileUpload.tsx`. I need to ensure that the `e.target.files` property is correctly typed. My initial thought is to cast the event target to `HTMLInputElement` to access the file name. I need to make sure the file name is correctly read. This should resolve the compilation issue.\n\n\n**Refining the Type Inference**\n\nI'm now diving deeper into the TypeScript type inference with `FileUpload.tsx`. While `Array.from(e.target.files)` should return a `File[]`, the compiler is misinterpreting the type of `file` within the `filter` function. My current plan is to cast or explicitly type `file` to ensure it's recognized as a `File` object, therefore resolving the error.\n\n**Ensuring GeminiService Adherence**\n\nI've moved on to `services/geminiService.ts` and will check the Google GenAI coding guidelines. My main concern is ensuring my code correctly imports the `GoogleGenAI` class and uses the preferred syntax for API key initialization and `generateContent` method calls and `response.text`. I'm verifying the current implementation to follow best practices.\n\n\n**Validating GeminiService API**\n\nI'm now validating the GeminiService API integration. I've confirmed the correct import of `GoogleGenAI` and initialization with the API key. I'm focusing on the `generateContent` method call and its `contents` parameter. It seems a string is acceptable for basic text tasks in `gemini-3-flash-preview`, confirming the approach is okay. I also double-checked the `response.text` usage.\n\n\n**Analyzing API Key Usage**\n\nI'm now analyzing how the API key is used within `App.tsx` and the `GeminiService`. The integration looks accurate with the Google GenAI documentation. My concern is around the API key selection logic, specifically if the current `gemini-3-flash-preview` and `gemini-3-pro-preview` models require it. While the guidelines don't explicitly require the key selection logic, it is usually needed, and this should be verified.\n\n\n**Clarifying API Key Implementation**\n\nI'm now clarifying the API key implementation for `App.tsx` and `GeminiService`. I was re-reading the documentation. While I was confused by the API key selection logic, it appears it's only required for Veo and High-Quality Image models. Since I am using `gemini-3-flash-preview` for this project, I should use `process.env.API_KEY` directly and avoid any UI elements for API key input, as the documentation mandates.\n\n\n**Typing the Files Properly**\n\nI am now focusing on the `FileUpload.tsx` component and the type error related to the `file.name` property. I am going to try the proposed solution of casting `e.target.files` to `FileList`. Previously I was thinking of using `Array.from<File>(e.target.files)`. My hope is that it will fix the error by ensuring that the `file` variable is correctly recognized as a `File` object by the compiler, allowing access to the `name` property.\n\n\n**Reviewing GeminiService Implementation**\n\nI'm now reviewing `services/geminiService.ts` to adhere to Google GenAI guidelines, specifically regarding API key usage. My focus is on the instantiation of `GoogleGenAI`. It appears using `process.env.API_KEY` directly is preferable, and I will be implementing the necessary adjustments to reflect this. I must also consider the `App.tsx` file.\n\n\n**Refining `optimizeScript` Method**\n\nI'm now revisiting the `optimizeScript` method within `geminiService.ts`. I noticed that `response.text` could be undefined. The suggested change of using `(response.text || \"\").trim()` seems right for ensuring a string is returned, avoiding potential null errors. However, I need to investigate any impacts.\n\n\n**Addressing the File List**\n\nI'm now focusing on `FileUpload.tsx` and the `e.target.files` property. I realize it can be `FileList | null`. The existing code has a check, but the type of `file` within the array conversion is `unknown`. I must define `file` as `File` to allow access to properties such as `file.name`. I have to also consider the `App.tsx` file for model selection.\n\n\n**Resolving `FileList` Typings**\n\nI'm now back at `FileUpload.tsx`. I see the `Array.from` for `FileList` is typed strangely, so I am casting `e.target.files` to `File[]` directly. Typing the arrow function should also fix the error. Also, I've confirmed that the `systemInstruction` is correctly placed inside the `config` object in `geminiService.ts`, and the `contents` format is correct for simple text.\n\n\n**Simplifying Key Initialization**\n\nI'm now implementing the API key changes in `services/geminiService.ts` to adhere to the guidelines. I've removed the `|| ''` from the API key assignment in `optimizeScript`. Also, I've updated `FileUpload.tsx` to directly cast `e.target.files` to `File[]` to resolve the type issue. I'm now checking for other files.\n\n\n\n**Confirming Text File Handling**\n\nI'm now back in `FileUpload.tsx`. I've confirmed `App.tsx` isn't causing interference. I will use the suggested method to fix the type error. I will explicitly type `file` to `File` within the array conversion and filtering logic. My goal is to ensure only `.txt` files are handled and that the `name` property is accessible. I need to make sure the file list is correct.\n\n\n**Finalizing File Upload Logic**\n\nI'm now satisfied with the file upload logic in `FileUpload.tsx`. I've confirmed that the type error is resolved by explicitly typing `file` as `File` within the array conversion and filtering. I also double-checked and validated that only `.txt` files are being handled and that `file.name` is accessible as needed. The API key for this project is confirmed to be handled correctly, as it is a text-based model.\n\n\n**Implementing the Guidelines**\n\nI've completed the implementation and validation of both key fixes. In `FileUpload.tsx`, I've made sure to explicitly define the `file` type. In `services/geminiService.ts`, I've removed the optional chaining since `response.text` is correctly returning a string now. I have confirmed I'm using the right API and imported the right types. The code should now be stable.\n\n\n**Evaluating Model Selection**\n\nI'm now evaluating the model selection within `App.tsx`, considering the guidelines. I noticed that my initial selection, `gemini-3-flash-preview`, might be suitable since the task is more advanced and complex, and I might need to switch it for the `gemini-3-pro-preview` model. However, I will stick to the provided name.\n\n\n**Refining File Upload Logic**\n\nI'm now back at `FileUpload.tsx`. I've confirmed that the issue with `file.name` not being recognized stems from the type of the elements in the array created by `Array.from`. I am updating it as `Array.from(e.target.files as FileList)` and explicitly typing the arrow function. My goal is to ensure `file` is recognized as a `File` object and that the `.txt` file filter functions correctly. I'm double-checking the code.\n\n\n\n**Simplifying File Handling**\n\nI'm now revising `FileUpload.tsx` and focusing on the file array. I will use the simpler method of `Array.from(e.target.files).filter((file: File) => file.name.endsWith('.txt'))`. Also, I've noticed an issue with the API key in `GeminiService`. The current `process.env.API_KEY || ''` can cause type errors if `process.env.API_KEY` is undefined, so I'm removing the optional chain. I will correct this type error.\n\n\n\n**Simplifying File Handling**\n\nI'm now implementing `process.env.API_KEY` directly in `GeminiService` as the API key. Since it's pre-configured, valid, and accessible, this is correct according to the guideline. My focus now is on `FileUpload.tsx`. I will make sure the file list is correct and no optional chaining.\n\n\n**Typing the File Array**\n\nI'm now back at `FileUpload.tsx`. While `Array.from(e.target.files)` should produce a `File[]`, the compiler shows an \"unknown\" type for `file`. I've implemented a type assertion for the filtering. It's now type-safe, so I am moving forward. I've also verified that the `contents` parameter in `geminiService.ts` is correctly formatted for a single text prompt.\n\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1769652200,
+      "nanos": 740000000
+    },
+    "doneTimestamp": {
+      "seconds": 1769652233,
+      "nanos": 404000000
+    }
+  },
+  {
+    "id": 5,
+    "author": "model",
+    "payload": {
+      "type": "generationTable",
+      "entries": [
+        {
+          "path": "components/FileUpload.tsx",
+          "generationType": 2,
+          "isDone": true,
+          "description": "Fix TypeScript error where 'file' in filter was inferred as 'unknown' by explicitly typing it as 'File'.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React, { useCallback } from 'react';\n\ninterface FileUploadProps {\n  onFilesSelected: (files: File[]) => void;\n}\n\nexport const FileUpload: React.FC<FileUploadProps> = ({ onFilesSelected }) => {\n  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {\n    if (e.target.files) {\n      // Added explicit type for file to avoid 'unknown' type error in TypeScript\n      const filesArray = Array.from(e.target.files).filter((file: File) => file.name.endsWith('.txt'));\n      if (filesArray.length > 0) {\n        onFilesSelected(filesArray);\n      }\n    }\n  };\n\n  return (\n    <div className=\"flex flex-col items-center justify-center w-full\">\n      <label className=\"flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-blue-300 rounded-xl cursor-pointer bg-blue-50 hover:bg-blue-100 transition-all group\">\n        <div className=\"flex flex-col items-center justify-center pt-5 pb-6\">\n          <i className=\"fa-solid fa-file-arrow-up text-4xl text-blue-500 mb-3 group-hover:scale-110 transition-transform\"></i>\n          <p className=\"mb-2 text-sm text-gray-700 font-semibold\">Nhấn để tải lên hoặc kéo thả tệp</p>\n          <p className=\"text-xs text-gray-500\">Chấp nhận tệp .txt (Khoảng 500 chữ mỗi tệp)</p>\n        </div>\n        <input \n          type=\"file\" \n          multiple \n          accept=\".txt\" \n          className=\"hidden\" \n          onChange={handleFileChange} \n        />\n      </label>\n    </div>\n  );\n};\n"
+            }
+          ]
+        },
+        {
+          "path": "services/geminiService.ts",
+          "generationType": 2,
+          "isDone": true,
+          "description": "Ensure GoogleGenAI initialization strictly follows guidelines using named parameter and direct environment variable access.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport { GoogleGenAI } from \"@google/genai\";\n\nconst SYSTEM_INSTRUCTION = `Bạn là một Biên tập viên truyện chuyên nghiệp, chuyên tối ưu hóa kịch bản cho định dạng Audio (truyện audio, podcast).\nNhiệm vụ của bạn là chỉnh sửa văn bản được cung cấp theo các quy tắc nghiêm ngặt:\n\nQuy tắc Bảo toàn (Bắt buộc 100%):\n1. Giữ nguyên cốt truyện, tình tiết và trình tự sự kiện.\n2. Giữ nguyên tính cách nhân vật và mạch cảm xúc gốc.\n3. KHÔNG thêm tình tiết mới, KHÔNG thay đổi ý nghĩa câu chuyện.\n4. ĐẶC BIỆT: Tuyệt đối không được thay đổi tên nhân vật. Giữ đúng tên gốc trong văn bản.\n\nYêu cầu Chỉnh sửa:\n- Tỉ lệ thay đổi: Chỉ chỉnh sửa câu chữ ở mức 5–10%.\n- Tối ưu Audio: Phá bỏ cảm giác văn dịch máy hoặc câu văn bị lủng củng, đều đều. Sắp xếp lại từ ngữ sao cho có nhịp điệu, tự nhiên khi đọc thành lời.\n- Phong cách: Gần gũi, dễ hiểu. KHÔNG dùng từ quá hoa mỹ, KHÔNG thêm các đoạn triết lý dài dòng.\n\nQuy trình xử lý:\n- Đầu ra CHỈ bao gồm nội dung truyện đã sửa.\n- KHÔNG thêm lời dẫn, lời chào, hay bất kỳ bình luận nào khác của AI.`;\n\nexport class GeminiService {\n  private ai: GoogleGenAI;\n\n  constructor() {\n    // Correct initialization using named parameter and process.env.API_KEY directly as per guidelines\n    this.ai = new GoogleGenAI({ apiKey: process.env.API_KEY as string });\n  }\n\n  async optimizeScript(content: string, model: string = 'gemini-3-flash-preview'): Promise<string> {\n    try {\n      const response = await this.ai.models.generateContent({\n        model: model,\n        contents: content,\n        config: {\n          systemInstruction: SYSTEM_INSTRUCTION,\n          temperature: 0.7,\n        },\n      });\n\n      // Directly accessing .text property as per guidelines (getter, not a method)\n      return response.text?.trim() || \"Error: No response generated\";\n    } catch (error: any) {\n      console.error(\"Gemini API Error:\", error);\n      throw new Error(error.message || \"Failed to process script\");\n    }\n  }\n}\n"
+            }
+          ]
+        }
+      ]
+    },
+    "createdTimestamp": {
+      "seconds": 1769652233,
+      "nanos": 404000000
+    },
+    "doneTimestamp": {
+      "seconds": 1769652235,
+      "nanos": 796000000
+    }
+  },
+  {
+    "id": 6,
+    "author": "user",
+    "payload": {
+      "type": "text",
+      "text": "nút tải về tất cả hãy nén tất cả file vào 1 file zip để tôi tải 1 lần\n",
+      "files": [],
+      "fileUploads": [],
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1769652915,
+      "nanos": 462000000
+    }
+  },
+  {
+    "id": 7,
+    "author": "model",
+    "payload": {
+      "type": "thinking",
+      "text": "**Considering Zip Functionality**\n\nI'm now investigating libraries for zip file creation within the program. I'm focusing on finding the most efficient and suitable options to implement a \"Download All\" button that zips processed files into a single `.zip` archive, rather than having them downloaded separately.\n\n\n**Implementing Zip Creation**\n\nI've begun integrating `JSZip` and updating both `index.html` and `App.tsx`. I've added `jszip` to the import map and started implementing the `downloadAll` function to create and download a single zip archive. I'm focusing on zipping `completedFiles` with their original filenames and triggering a download. I'm aiming for a blob and a streamlined download.\n\n\n**Adding JSZip to Import Map**\n\nI've realized I need to explicitly include `jszip` in the `importmap` within `index.html` to ensure it's accessible. I've updated the import map to include `jszip` to resolve any potential import issues. I am going to move forward with the next steps. I'll modify the `App.tsx` and import `JSZip`. The goal is to update `downloadAll` to use the library to create a ZIP archive.\n\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1769652915,
+      "nanos": 462000000
+    },
+    "doneTimestamp": {
+      "seconds": 1769652937,
+      "nanos": 501000000
+    }
+  },
+  {
+    "id": 8,
+    "author": "model",
+    "payload": {
+      "type": "text",
+      "text": "Để thực hiện yêu cầu này, tôi sẽ tích hợp thư viện `JSZip` để nén tất cả các tệp kịch bản đã tối ưu thành một tệp `.zip` duy nhất.\n\n### Thông số kỹ thuật của các thay đổi:\n1.  **Cập nhật `index.html`**: Thêm thư viện `jszip` vào `importmap` để có thể sử dụng trong dự án.\n2.  **Cập nhật `App.tsx`**:\n    *   Nhập thư viện `JSZip`.\n    *   Chỉnh sửa hàm `downloadAll` để thay vì tải từng tệp một cách riêng lẻ, nó sẽ gom tất cả nội dung của các tệp đã hoàn thành (status là `completed`) vào một đối tượng Zip.\n    *   Tạo ra một tệp nén tên là `kich_ban_toi_uu_[timestamp].zip` và bắt đầu quá trình tải về.\n\nDưới đây là mã chi tiết:\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1769652937,
+      "nanos": 501000000
+    },
+    "doneTimestamp": {
+      "seconds": 1769652937,
+      "nanos": 680000000
+    }
+  },
+  {
+    "id": 9,
+    "author": "model",
+    "payload": {
+      "type": "generationTable",
+      "entries": [
+        {
+          "path": "index.html",
+          "generationType": 1,
+          "isDone": true,
+          "description": "Add jszip to the import map to enable file zipping functionality.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\n<!DOCTYPE html>\n<html lang=\"vi\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Audio Script Editor Pro</title>\n    <script src=\"https://cdn.tailwindcss.com\"></script>\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css\">\n    <style>\n        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap');\n        body {\n            font-family: 'Inter', sans-serif;\n            background-color: #f8fafc;\n        }\n        .serif-font {\n            font-family: 'Merriweather', serif;\n        }\n    </style>\n<script type=\"importmap\">\n{\n  \"imports\": {\n    \"react-dom/\": \"https://esm.sh/react-dom@^19.2.4/\",\n    \"react/\": \"https://esm.sh/react@^19.2.4/\",\n    \"react\": \"https://esm.sh/react@^19.2.4\",\n    \"@google/genai\": \"https://esm.sh/@google/genai@^1.38.0\",\n    \"jszip\": \"https://esm.sh/jszip@^3.10.1\"\n  }\n}\n</script>\n</head>\n<body>\n    <div id=\"root\"></div>\n</body>\n</html>\n"
+            }
+          ]
+        },
+        {
+          "path": "App.tsx",
+          "generationType": 1,
+          "isDone": true,
+          "description": "Update downloadAll function to compress all optimized files into a single ZIP archive using JSZip.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React, { useState, useCallback, useRef, useEffect } from 'react';\nimport { FileUpload } from './components/FileUpload';\nimport { FileItem } from './components/FileItem';\nimport { PreviewModal } from './components/PreviewModal';\nimport { ProcessingFile, AppSettings } from './types';\nimport { GeminiService } from './services/geminiService';\nimport JSZip from 'jszip';\n\nconst App: React.FC = () => {\n  const [files, setFiles] = useState<ProcessingFile[]>([]);\n  const [isProcessing, setIsProcessing] = useState(false);\n  const [isZipping, setIsZipping] = useState(false);\n  const [selectedPreview, setSelectedPreview] = useState<ProcessingFile | null>(null);\n  const [settings, setSettings] = useState<AppSettings>({\n    delayBetweenFiles: 5000, // 5 seconds between files to respect rate limits\n    modelName: 'gemini-3-flash-preview'\n  });\n\n  const abortControllerRef = useRef<AbortController | null>(null);\n\n  const geminiService = useRef(new GeminiService());\n\n  const handleFilesSelected = async (newFiles: File[]) => {\n    const processedFiles: ProcessingFile[] = await Promise.all(\n      newFiles.map(async (file) => {\n        const text = await file.text();\n        return {\n          id: Math.random().toString(36).substr(2, 9),\n          name: file.name,\n          originalContent: text,\n          status: 'pending',\n          progress: 0\n        };\n      })\n    );\n    setFiles(prev => [...prev, ...processedFiles]);\n  };\n\n  const downloadFile = (file: ProcessingFile) => {\n    if (!file.editedContent) return;\n    const blob = new Blob([file.editedContent], { type: 'text/plain' });\n    const url = URL.createObjectURL(blob);\n    const a = document.createElement('a');\n    a.href = url;\n    a.download = `optimized_${file.name}`;\n    document.body.appendChild(a);\n    a.click();\n    document.body.removeChild(a);\n    URL.revokeObjectURL(url);\n  };\n\n  const downloadAll = async () => {\n    const completedFiles = files.filter(f => f.status === 'completed');\n    if (completedFiles.length === 0) return;\n\n    setIsZipping(true);\n    try {\n      const zip = new JSZip();\n      \n      completedFiles.forEach(file => {\n        if (file.editedContent) {\n          zip.file(`optimized_${file.name}`, file.editedContent);\n        }\n      });\n\n      const blob = await zip.generateAsync({ type: 'blob' });\n      const url = URL.createObjectURL(blob);\n      const a = document.createElement('a');\n      a.href = url;\n      a.download = `kich_ban_toi_uu_${new Date().getTime()}.zip`;\n      document.body.appendChild(a);\n      a.click();\n      document.body.removeChild(a);\n      URL.revokeObjectURL(url);\n    } catch (error) {\n      console.error(\"Lỗi khi tạo file zip:\", error);\n      alert(\"Đã xảy ra lỗi khi nén tệp. Vui lòng thử lại.\");\n    } finally {\n      setIsZipping(false);\n    }\n  };\n\n  const processBatch = async () => {\n    if (isProcessing) return;\n    setIsProcessing(true);\n    abortControllerRef.current = new AbortController();\n\n    const pendingFiles = files.filter(f => f.status === 'pending');\n    \n    for (let i = 0; i < pendingFiles.length; i++) {\n      const file = pendingFiles[i];\n      \n      // Update status to processing\n      setFiles(prev => prev.map(f => f.id === file.id ? { ...f, status: 'processing' } : f));\n\n      try {\n        const result = await geminiService.current.optimizeScript(file.originalContent, settings.modelName);\n        \n        setFiles(prev => prev.map(f => f.id === file.id ? { \n          ...f, \n          status: 'completed', \n          editedContent: result,\n          progress: 100 \n        } : f));\n\n        // Respect rate limits: Wait before the next file if it's not the last one\n        if (i < pendingFiles.length - 1) {\n          await new Promise(resolve => setTimeout(resolve, settings.delayBetweenFiles));\n        }\n\n      } catch (error: any) {\n        setFiles(prev => prev.map(f => f.id === file.id ? { \n          ...f, \n          status: 'error', \n          error: error.message \n        } : f));\n      }\n    }\n\n    setIsProcessing(false);\n  };\n\n  const clearAll = () => {\n    if (isProcessing) return;\n    setFiles([]);\n  };\n\n  const completedCount = files.filter(f => f.status === 'completed').length;\n  const pendingCount = files.filter(f => f.status === 'pending').length;\n\n  return (\n    <div className=\"min-h-screen flex flex-col bg-slate-50\">\n      {/* Header */}\n      <header className=\"bg-white border-b border-gray-200 sticky top-0 z-10 shadow-sm\">\n        <div className=\"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between\">\n          <div className=\"flex items-center space-x-3\">\n            <div className=\"bg-blue-600 p-2 rounded-lg\">\n              <i className=\"fa-solid fa-microphone-lines text-white text-xl\"></i>\n            </div>\n            <div>\n              <h1 className=\"text-xl font-bold text-gray-900\">Audio Script Editor Pro</h1>\n              <p className=\"text-xs text-gray-500 font-medium uppercase tracking-wide\">Professional Editorial Assistant</p>\n            </div>\n          </div>\n          <div className=\"flex items-center space-x-4\">\n             <div className=\"hidden md:flex flex-col items-end\">\n               <span className=\"text-xs font-bold text-gray-400\">MODEL</span>\n               <span className=\"text-sm font-semibold text-blue-600\">{settings.modelName}</span>\n             </div>\n          </div>\n        </div>\n      </header>\n\n      {/* Main Content */}\n      <main className=\"flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full\">\n        <div className=\"grid grid-cols-1 lg:grid-cols-3 gap-8\">\n          \n          {/* Left Column: Upload and Controls */}\n          <div className=\"lg:col-span-1 space-y-6\">\n            <section className=\"bg-white p-6 rounded-2xl shadow-sm border border-gray-200\">\n              <h2 className=\"text-lg font-bold text-gray-800 mb-4 flex items-center\">\n                <i className=\"fa-solid fa-cloud-arrow-up mr-2 text-blue-500\"></i>\n                Tải lên kịch bản\n              </h2>\n              <FileUpload onFilesSelected={handleFilesSelected} />\n              \n              <div className=\"mt-6 space-y-4\">\n                <div className=\"flex items-center justify-between text-sm\">\n                  <span className=\"text-gray-600\">Khoảng cách giữa các tệp (ms)</span>\n                  <input \n                    type=\"number\" \n                    value={settings.delayBetweenFiles}\n                    onChange={(e) => setSettings({...settings, delayBetweenFiles: parseInt(e.target.value) || 0})}\n                    className=\"w-20 px-2 py-1 border rounded text-right font-medium\"\n                  />\n                </div>\n                \n                <button\n                  disabled={pendingCount === 0 || isProcessing}\n                  onClick={processBatch}\n                  className={`w-full py-3 px-4 rounded-xl font-bold flex items-center justify-center space-x-2 transition-all ${\n                    pendingCount === 0 || isProcessing\n                    ? 'bg-gray-100 text-gray-400 cursor-not-allowed'\n                    : 'bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-200 active:scale-[0.98]'\n                  }`}\n                >\n                  {isProcessing ? (\n                    <>\n                      <i className=\"fa-solid fa-circle-notch animate-spin\"></i>\n                      <span>Đang xử lý...</span>\n                    </>\n                  ) : (\n                    <>\n                      <i className=\"fa-solid fa-wand-magic-sparkles\"></i>\n                      <span>Bắt đầu tối ưu ({pendingCount})</span>\n                    </>\n                  )}\n                </button>\n                \n                {files.length > 0 && (\n                  <button\n                    onClick={clearAll}\n                    disabled={isProcessing}\n                    className=\"w-full py-2 px-4 rounded-xl text-sm font-semibold text-gray-500 hover:text-red-500 hover:bg-red-50 transition-all border border-transparent hover:border-red-100\"\n                  >\n                    Xóa tất cả danh sách\n                  </button>\n                )}\n              </div>\n            </section>\n\n            {/* Instruction Card */}\n            <section className=\"bg-blue-600 rounded-2xl shadow-xl p-6 text-white relative overflow-hidden\">\n              <div className=\"relative z-10\">\n                <h3 className=\"text-lg font-bold mb-3 flex items-center\">\n                  <i className=\"fa-solid fa-circle-info mr-2\"></i>\n                  Lưu ý quan trọng\n                </h3>\n                <ul className=\"space-y-2 text-sm text-blue-100\">\n                  <li className=\"flex items-start\">\n                    <i className=\"fa-solid fa-check-circle mt-1 mr-2 text-blue-300\"></i>\n                    Bảo toàn 100% cốt truyện và tên nhân vật.\n                  </li>\n                  <li className=\"flex items-start\">\n                    <i className=\"fa-solid fa-check-circle mt-1 mr-2 text-blue-300\"></i>\n                    Chỉ chỉnh sửa 5-10% từ ngữ để mượt mà hơn khi đọc.\n                  </li>\n                  <li className=\"flex items-start\">\n                    <i className=\"fa-solid fa-check-circle mt-1 mr-2 text-blue-300\"></i>\n                    Tự động tạo tệp .txt tối ưu sẵn sàng cho Audio.\n                  </li>\n                </ul>\n              </div>\n              <i className=\"fa-solid fa-pen-nib absolute -bottom-6 -right-6 text-8xl text-blue-500 opacity-20 transform rotate-12\"></i>\n            </section>\n          </div>\n\n          {/* Right Column: File List */}\n          <div className=\"lg:col-span-2 space-y-6\">\n            <section className=\"bg-white rounded-2xl shadow-sm border border-gray-200 min-h-[400px] flex flex-col\">\n              <div className=\"p-6 border-b border-gray-100 flex items-center justify-between\">\n                <h2 className=\"text-lg font-bold text-gray-800 flex items-center\">\n                  <i className=\"fa-solid fa-list-check mr-2 text-blue-500\"></i>\n                  Danh sách tệp ({files.length})\n                </h2>\n                \n                {completedCount > 0 && (\n                  <button \n                    onClick={downloadAll}\n                    disabled={isZipping}\n                    className={`text-sm font-bold flex items-center ${isZipping ? 'text-gray-400 cursor-not-allowed' : 'text-blue-600 hover:underline'}`}\n                  >\n                    {isZipping ? (\n                      <>\n                        <i className=\"fa-solid fa-circle-notch animate-spin mr-1\"></i>\n                        Đang nén...\n                      </>\n                    ) : (\n                      <>\n                        <i className=\"fa-solid fa-file-zipper mr-1\"></i>\n                        Tải về tất cả (ZIP)\n                      </>\n                    )}\n                  </button>\n                )}\n              </div>\n\n              <div className=\"flex-1 p-6\">\n                {files.length === 0 ? (\n                  <div className=\"h-full flex flex-col items-center justify-center text-gray-400 py-12\">\n                    <i className=\"fa-solid fa-folder-open text-6xl mb-4 opacity-20\"></i>\n                    <p className=\"font-medium\">Chưa có tệp nào được tải lên</p>\n                    <p className=\"text-sm\">Hãy tải lên các kịch bản truyện ở cột bên trái</p>\n                  </div>\n                ) : (\n                  <div className=\"grid grid-cols-1 gap-4\">\n                    {files.map(file => (\n                      <FileItem \n                        key={file.id} \n                        file={file} \n                        onDownload={downloadFile}\n                        onView={(f) => setSelectedPreview(f)}\n                      />\n                    ))}\n                  </div>\n                )}\n              </div>\n            </section>\n          </div>\n        </div>\n      </main>\n\n      {/* Footer */}\n      <footer className=\"py-6 border-t border-gray-200 bg-white\">\n        <div className=\"max-w-7xl mx-auto px-4 text-center text-sm text-gray-500\">\n          <p>© 2024 Audio Script Editor Pro - Tối ưu hóa kịch bản cho nghệ thuật âm thanh.</p>\n        </div>\n      </footer>\n\n      {/* Modals */}\n      <PreviewModal \n        file={selectedPreview} \n        onClose={() => setSelectedPreview(null)} \n      />\n    </div>\n  );\n};\n\nexport default App;\n"
+            }
+          ]
+        }
+      ]
+    },
+    "createdTimestamp": {
+      "seconds": 1769652938,
+      "nanos": 946000000
+    },
+    "doneTimestamp": {
+      "seconds": 1769652943,
+      "nanos": 372000000
+    }
+  },
+  {
+    "id": 10,
+    "author": "user",
+    "payload": {
+      "type": "text",
+      "text": "CHUYỂN QUA DÙNG MODEL KHÁC KHI ĐẠT GIỚI HẠN \n",
+      "files": [],
+      "fileUploads": [],
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1769656632,
+      "nanos": 677000000
+    }
+  },
+  {
+    "id": 11,
+    "author": "model",
+    "payload": {
+      "type": "thinking",
+      "text": "**Considering Model Switching**\n\nI'm focusing on implementing automatic model switching for rate limit management. Currently using `gemini-3-flash-preview`, I plan to have the system gracefully switch to `gemini-pro` when the preview model's rate limit is reached. I'm exploring the logic for detecting rate limits and initiating the fallback. The goal is a seamless user experience.\n\n\n**Implementing Fallback Strategies**\n\nI'm now refining the fallback mechanism within `App.tsx` and `geminiService.ts`. The updated plan involves a defined model list: `gemini-3-flash-preview` as default, with fallbacks `gemini-flash-lite-latest` and `gemini-3-pro-preview`. Error handling will focus on catching 429 errors and automatically switching to the next available model, managing this within the service for cleaner design. UI updates will offer model status visibility.\n\n\n**Refining Model Selection Logic**\n\nI'm now focusing on refining model selection within `App.tsx`. I've defined `FALLBACK_MODELS`, prioritizing `'gemini-3-flash-preview'` then `'gemini-flash-lite-latest'`, and finally `'gemini-3-pro-preview'`. The updated `processBatch` loop will iterate through this list, attempting each model per file. A 429 error triggers an immediate move to the next model in the sequence for the entire batch. The goal is efficient processing with sensible model tiering.\n\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1769656632,
+      "nanos": 677000000
+    },
+    "doneTimestamp": {
+      "seconds": 1769656659,
+      "nanos": 855000000
+    }
+  },
+  {
+    "id": 12,
+    "author": "model",
+    "payload": {
+      "type": "text",
+      "text": "To satisfy your request, I will implement a **Model Fallback System**. This system will automatically switch to an alternative model (such as `gemini-flash-lite-latest` or `gemini-3-pro-preview`) if the primary model hits a rate limit (Error 429).\n\n### Specification of Updates:\n1.  **Orchestration Logic (`App.tsx`)**:\n    *   Define a sequence of models: `gemini-3-flash-preview` -> `gemini-flash-lite-latest` -> `gemini-3-pro-preview`.\n    *   If a request fails with a \"429\" or \"Resource exhausted\" error, the app will automatically increment the model index and retry the current file immediately.\n    *   The \"Active Model\" displayed in the header will update in real-time to show which model is currently being utilized for the batch.\n2.  **Visual Appearance**:\n    *   Added a \"Status Pulse\" to the model name in the header to indicate when it switches.\n    *   Improved error handling visibility so users know a fallback is happening.\n3.  **Behavior**:\n    *   Silent recovery: The user doesn't need to manually change settings; the app manages the \"budget\" of available models to ensure the batch completes.\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1769656659,
+      "nanos": 855000000
+    },
+    "doneTimestamp": {
+      "seconds": 1769656659,
+      "nanos": 906000000
+    }
+  },
+  {
+    "id": 13,
+    "author": "model",
+    "payload": {
+      "type": "generationTable",
+      "entries": [
+        {
+          "path": "App.tsx",
+          "generationType": 1,
+          "isDone": true,
+          "description": "Implement automatic model fallback logic for rate limiting and update UI to reflect the active model during batch processing.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React, { useState, useCallback, useRef, useEffect } from 'react';\nimport { FileUpload } from './components/FileUpload';\nimport { FileItem } from './components/FileItem';\nimport { PreviewModal } from './components/PreviewModal';\nimport { ProcessingFile, AppSettings } from './types';\nimport { GeminiService } from './services/geminiService';\nimport JSZip from 'jszip';\n\nconst MODELS_SEQUENCE = [\n  'gemini-3-flash-preview',\n  'gemini-flash-lite-latest',\n  'gemini-3-pro-preview'\n];\n\nconst App: React.FC = () => {\n  const [files, setFiles] = useState<ProcessingFile[]>([]);\n  const [isProcessing, setIsProcessing] = useState(false);\n  const [isZipping, setIsZipping] = useState(false);\n  const [selectedPreview, setSelectedPreview] = useState<ProcessingFile | null>(null);\n  const [activeModelIndex, setActiveModelIndex] = useState(0);\n  const [settings, setSettings] = useState<AppSettings>({\n    delayBetweenFiles: 5000, \n    modelName: MODELS_SEQUENCE[0]\n  });\n\n  const abortControllerRef = useRef<AbortController | null>(null);\n  const geminiService = useRef(new GeminiService());\n\n  const handleFilesSelected = async (newFiles: File[]) => {\n    const processedFiles: ProcessingFile[] = await Promise.all(\n      newFiles.map(async (file) => {\n        const text = await file.text();\n        return {\n          id: Math.random().toString(36).substr(2, 9),\n          name: file.name,\n          originalContent: text,\n          status: 'pending',\n          progress: 0\n        };\n      })\n    );\n    setFiles(prev => [...prev, ...processedFiles]);\n  };\n\n  const downloadFile = (file: ProcessingFile) => {\n    if (!file.editedContent) return;\n    const blob = new Blob([file.editedContent], { type: 'text/plain' });\n    const url = URL.createObjectURL(blob);\n    const a = document.createElement('a');\n    a.href = url;\n    a.download = `optimized_${file.name}`;\n    document.body.appendChild(a);\n    a.click();\n    document.body.removeChild(a);\n    URL.revokeObjectURL(url);\n  };\n\n  const downloadAll = async () => {\n    const completedFiles = files.filter(f => f.status === 'completed');\n    if (completedFiles.length === 0) return;\n\n    setIsZipping(true);\n    try {\n      const zip = new JSZip();\n      completedFiles.forEach(file => {\n        if (file.editedContent) {\n          zip.file(`optimized_${file.name}`, file.editedContent);\n        }\n      });\n\n      const blob = await zip.generateAsync({ type: 'blob' });\n      const url = URL.createObjectURL(blob);\n      const a = document.createElement('a');\n      a.href = url;\n      a.download = `kich_ban_toi_uu_${new Date().getTime()}.zip`;\n      document.body.appendChild(a);\n      a.click();\n      document.body.removeChild(a);\n      URL.revokeObjectURL(url);\n    } catch (error) {\n      console.error(\"Lỗi khi tạo file zip:\", error);\n      alert(\"Đã xảy ra lỗi khi nén tệp. Vui lòng thử lại.\");\n    } finally {\n      setIsZipping(false);\n    }\n  };\n\n  const processBatch = async () => {\n    if (isProcessing) return;\n    setIsProcessing(true);\n    abortControllerRef.current = new AbortController();\n\n    const pendingFiles = files.filter(f => f.status === 'pending');\n    let currentModelIdx = activeModelIndex;\n    \n    for (let i = 0; i < pendingFiles.length; i++) {\n      const file = pendingFiles[i];\n      let success = false;\n      let retryCount = 0;\n\n      // Update UI to processing\n      setFiles(prev => prev.map(f => f.id === file.id ? { ...f, status: 'processing' } : f));\n\n      while (!success && currentModelIdx < MODELS_SEQUENCE.length) {\n        const currentModel = MODELS_SEQUENCE[currentModelIdx];\n        try {\n          const result = await geminiService.current.optimizeScript(file.originalContent, currentModel);\n          \n          setFiles(prev => prev.map(f => f.id === file.id ? { \n            ...f, \n            status: 'completed', \n            editedContent: result,\n            progress: 100 \n          } : f));\n          success = true;\n\n          // Only delay if it's not the last file\n          if (i < pendingFiles.length - 1) {\n            await new Promise(resolve => setTimeout(resolve, settings.delayBetweenFiles));\n          }\n        } catch (error: any) {\n          const errorMsg = error.message || \"\";\n          // Check for rate limit error (429 or \"Resource exhausted\")\n          if (errorMsg.includes(\"429\") || errorMsg.toLowerCase().includes(\"exhausted\") || errorMsg.toLowerCase().includes(\"limit\")) {\n            console.warn(`Model ${currentModel} reached limit. Switching to fallback...`);\n            currentModelIdx++;\n            if (currentModelIdx < MODELS_SEQUENCE.length) {\n              setActiveModelIndex(currentModelIdx);\n              // Retry immediately with the new model\n              continue;\n            }\n          }\n          \n          // If all models failed or it's a different error\n          setFiles(prev => prev.map(f => f.id === file.id ? { \n            ...f, \n            status: 'error', \n            error: errorMsg \n          } : f));\n          break; // Move to next file\n        }\n      }\n    }\n\n    setIsProcessing(false);\n  };\n\n  const clearAll = () => {\n    if (isProcessing) return;\n    setFiles([]);\n    setActiveModelIndex(0); // Reset model to primary\n  };\n\n  const completedCount = files.filter(f => f.status === 'completed').length;\n  const pendingCount = files.filter(f => f.status === 'pending').length;\n\n  return (\n    <div className=\"min-h-screen flex flex-col bg-slate-50\">\n      <header className=\"bg-white border-b border-gray-200 sticky top-0 z-10 shadow-sm\">\n        <div className=\"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between\">\n          <div className=\"flex items-center space-x-3\">\n            <div className=\"bg-blue-600 p-2 rounded-lg\">\n              <i className=\"fa-solid fa-microphone-lines text-white text-xl\"></i>\n            </div>\n            <div>\n              <h1 className=\"text-xl font-bold text-gray-900\">Audio Script Editor Pro</h1>\n              <p className=\"text-xs text-gray-500 font-medium uppercase tracking-wide\">Professional Editorial Assistant</p>\n            </div>\n          </div>\n          <div className=\"flex items-center space-x-4\">\n             <div className=\"flex flex-col items-end\">\n               <span className=\"text-[10px] font-bold text-gray-400 uppercase tracking-tighter\">Active AI Model</span>\n               <div className=\"flex items-center\">\n                 {isProcessing && <span className=\"w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse\"></span>}\n                 <span className={`text-sm font-bold ${activeModelIndex > 0 ? 'text-orange-600' : 'text-blue-600'}`}>\n                   {MODELS_SEQUENCE[activeModelIndex]}\n                 </span>\n               </div>\n             </div>\n          </div>\n        </div>\n      </header>\n\n      <main className=\"flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full\">\n        <div className=\"grid grid-cols-1 lg:grid-cols-3 gap-8\">\n          <div className=\"lg:col-span-1 space-y-6\">\n            <section className=\"bg-white p-6 rounded-2xl shadow-sm border border-gray-200\">\n              <h2 className=\"text-lg font-bold text-gray-800 mb-4 flex items-center\">\n                <i className=\"fa-solid fa-cloud-arrow-up mr-2 text-blue-500\"></i>\n                Tải lên kịch bản\n              </h2>\n              <FileUpload onFilesSelected={handleFilesSelected} />\n              \n              <div className=\"mt-6 space-y-4\">\n                <div className=\"flex items-center justify-between text-sm\">\n                  <span className=\"text-gray-600\">Trễ giữa các tệp (ms)</span>\n                  <input \n                    type=\"number\" \n                    value={settings.delayBetweenFiles}\n                    onChange={(e) => setSettings({...settings, delayBetweenFiles: parseInt(e.target.value) || 0})}\n                    className=\"w-20 px-2 py-1 border rounded text-right font-medium focus:ring-2 focus:ring-blue-500 outline-none\"\n                  />\n                </div>\n                \n                <button\n                  disabled={pendingCount === 0 || isProcessing}\n                  onClick={processBatch}\n                  className={`w-full py-3 px-4 rounded-xl font-bold flex items-center justify-center space-x-2 transition-all ${\n                    pendingCount === 0 || isProcessing\n                    ? 'bg-gray-100 text-gray-400 cursor-not-allowed'\n                    : 'bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-200 active:scale-[0.98]'\n                  }`}\n                >\n                  {isProcessing ? (\n                    <>\n                      <i className=\"fa-solid fa-circle-notch animate-spin\"></i>\n                      <span>Đang xử lý...</span>\n                    </>\n                  ) : (\n                    <>\n                      <i className=\"fa-solid fa-wand-magic-sparkles\"></i>\n                      <span>Bắt đầu tối ưu ({pendingCount})</span>\n                    </>\n                  )}\n                </button>\n                \n                {files.length > 0 && (\n                  <button\n                    onClick={clearAll}\n                    disabled={isProcessing}\n                    className=\"w-full py-2 px-4 rounded-xl text-sm font-semibold text-gray-500 hover:text-red-500 hover:bg-red-50 transition-all border border-transparent hover:border-red-100\"\n                  >\n                    Xóa tất cả danh sách\n                  </button>\n                )}\n              </div>\n            </section>\n\n            <section className=\"bg-blue-600 rounded-2xl shadow-xl p-6 text-white relative overflow-hidden\">\n              <div className=\"relative z-10\">\n                <h3 className=\"text-lg font-bold mb-3 flex items-center\">\n                  <i className=\"fa-solid fa-shield-halved mr-2\"></i>\n                  Hệ thống Fallback\n                </h3>\n                <p className=\"text-sm text-blue-100 mb-3 italic\">\n                  Tự động chuyển model khi đạt giới hạn băng thông (Rate Limit).\n                </p>\n                <div className=\"space-y-2\">\n                  {MODELS_SEQUENCE.map((m, idx) => (\n                    <div key={m} className={`flex items-center text-xs p-2 rounded bg-blue-700/50 border ${idx === activeModelIndex ? 'border-white bg-blue-500/50' : 'border-transparent opacity-60'}`}>\n                      <span className=\"w-4 h-4 rounded-full bg-blue-400 flex items-center justify-center mr-2 text-[10px]\">{idx + 1}</span>\n                      <span className=\"truncate\">{m}</span>\n                      {idx === activeModelIndex && <i className=\"fa-solid fa-check ml-auto\"></i>}\n                    </div>\n                  ))}\n                </div>\n              </div>\n              <i className=\"fa-solid fa-bolt-lightning absolute -bottom-6 -right-6 text-8xl text-blue-500 opacity-20 transform rotate-12\"></i>\n            </section>\n          </div>\n\n          <div className=\"lg:col-span-2 space-y-6\">\n            <section className=\"bg-white rounded-2xl shadow-sm border border-gray-200 min-h-[400px] flex flex-col\">\n              <div className=\"p-6 border-b border-gray-100 flex items-center justify-between\">\n                <h2 className=\"text-lg font-bold text-gray-800 flex items-center\">\n                  <i className=\"fa-solid fa-list-check mr-2 text-blue-500\"></i>\n                  Danh sách tệp ({files.length})\n                </h2>\n                \n                {completedCount > 0 && (\n                  <button \n                    onClick={downloadAll}\n                    disabled={isZipping}\n                    className={`text-sm font-bold flex items-center ${isZipping ? 'text-gray-400 cursor-not-allowed' : 'text-blue-600 hover:underline'}`}\n                  >\n                    {isZipping ? (\n                      <>\n                        <i className=\"fa-solid fa-circle-notch animate-spin mr-1\"></i>\n                        Đang nén...\n                      </>\n                    ) : (\n                      <>\n                        <i className=\"fa-solid fa-file-zipper mr-1\"></i>\n                        Tải về tất cả (ZIP)\n                      </>\n                    )}\n                  </button>\n                )}\n              </div>\n\n              <div className=\"flex-1 p-6\">\n                {files.length === 0 ? (\n                  <div className=\"h-full flex flex-col items-center justify-center text-gray-400 py-12\">\n                    <i className=\"fa-solid fa-folder-open text-6xl mb-4 opacity-20\"></i>\n                    <p className=\"font-medium\">Chưa có tệp nào được tải lên</p>\n                    <p className=\"text-sm\">Hãy tải lên các kịch bản truyện (.txt)</p>\n                  </div>\n                ) : (\n                  <div className=\"grid grid-cols-1 gap-4\">\n                    {files.map(file => (\n                      <FileItem \n                        key={file.id} \n                        file={file} \n                        onDownload={downloadFile}\n                        onView={(f) => setSelectedPreview(f)}\n                      />\n                    ))}\n                  </div>\n                )}\n              </div>\n            </section>\n          </div>\n        </div>\n      </main>\n\n      <footer className=\"py-6 border-t border-gray-200 bg-white\">\n        <div className=\"max-w-7xl mx-auto px-4 text-center text-sm text-gray-500\">\n          <p>© 2024 Audio Script Editor Pro - Tự động hóa biên tập kịch bản.</p>\n        </div>\n      </footer>\n\n      <PreviewModal \n        file={selectedPreview} \n        onClose={() => setSelectedPreview(null)} \n      />\n    </div>\n  );\n};\n\nexport default App;\n"
+            }
+          ]
+        }
+      ]
+    },
+    "createdTimestamp": {
+      "seconds": 1769656660,
+      "nanos": 16000000
+    },
+    "doneTimestamp": {
+      "seconds": 1769656679,
+      "nanos": 344000000
+    }
+  }
+]
